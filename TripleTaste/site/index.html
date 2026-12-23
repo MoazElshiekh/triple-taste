@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Triple Taste | مجمدات جاهزة على التسوية</title>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root { --navy-dark:#16182A; --navy-mid:#22283D; --gold:#9A7B51; --beige:#D6CAAF; --light:#F4F4F5; }
+    * { box-sizing:border-box; margin:0; padding:0; font-family:'Cairo', sans-serif; }
+    body { background:var(--navy-dark); color:var(--light); line-height:1.6; }
+    header { background:rgba(22,24,42,.96); border-bottom:1px solid rgba(154,123,81,.35); padding:14px 24px; display:flex; justify-content:space-between; align-items:center; position:sticky; top:0; z-index:100; }
+    .brand { font-family:'Amiri', serif; font-size:1.6rem; color:var(--beige); }
+    .brand span { color:var(--gold); font-size:.9rem; display:block; font-family:'Cairo', sans-serif; }
+    .btn-wa { background:#25D366; color:#fff; text-decoration:none; padding:10px 18px; border-radius:30px; font-weight:700; font-size:.9rem; border:none; cursor:pointer; }
+    .btn-gold { background:var(--gold); color:#fff; padding:14px 28px; border-radius:8px; font-weight:700; font-size:1rem; border:none; cursor:pointer; }
+    .hero { max-width:1120px; margin:0 auto; padding:44px 20px; display:grid; grid-template-columns:1.1fr .9fr; gap:36px; align-items:center; }
+    .hero-badge { display:inline-block; background:rgba(154,123,81,.2); color:var(--beige); border:1px solid var(--gold); padding:5px 14px; border-radius:20px; font-size:.85rem; margin-bottom:14px; }
+    .hero h1 { font-size:2.2rem; color:#fff; margin-bottom:12px; }
+    .hero h1 span { color:var(--gold); }
+    .hero p { color:var(--beige); margin-bottom:18px; }
+    .hero-price { font-size:1.6rem; font-weight:800; color:var(--beige); margin-bottom:20px; }
+    .hero-card { background:var(--navy-mid); border:1px solid var(--gold); border-radius:16px; padding:14px; text-align:center; }
+    .hero-card img { width:100%; max-height:420px; object-fit:contain; border-radius:12px; }
+    .section { max-width:1120px; margin:0 auto; padding:36px 20px; }
+    .section-title { text-align:center; margin-bottom:26px; }
+    .section-title h2 { color:var(--beige); font-size:1.9rem; }
+    .section-title p { color:var(--gold); }
+    .menu-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:22px; }
+    .item-card { background:var(--navy-mid); border:1px solid rgba(154,123,81,.45); border-radius:14px; overflow:hidden; display:flex; flex-direction:column; transition:.2s; }
+    .item-card:hover { transform:translateY(-4px); border-color:var(--beige); }
+    .item-img { width:100%; height:330px; object-fit:contain; background:var(--beige); padding:6px; }
+    .item-body { padding:14px; display:flex; flex-direction:column; flex:1; justify-content:space-between; }
+    .item-en { font-size:.85rem; color:var(--gold); }
+    .item-type { display:inline-block; background:var(--navy-dark); color:var(--beige); padding:2px 8px; border-radius:4px; font-size:.78rem; margin:6px 0; }
+    .item-footer { display:flex; justify-content:space-between; align-items:center; margin-top:10px; }
+    .qty-btn { background:var(--gold); color:#fff; border:none; padding:7px 14px; border-radius:6px; font-weight:700; cursor:pointer; }
+    .cart-bar { position:fixed; bottom:0; left:0; right:0; background:#101220; border-top:2px solid var(--gold); padding:14px 24px; display:flex; justify-content:space-between; align-items:center; z-index:200; }
+    footer { text-align:center; padding:36px 20px 100px; border-top:1px solid rgba(154,123,81,.25); color:var(--beige); }
+    footer a { color:var(--gold); text-decoration:none; margin:0 8px; font-weight:600; }
+    @media (max-width:768px) { .hero { grid-template-columns:1fr; text-align:center; } .cart-bar { flex-direction:column; gap:8px; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">TRIPLE TASTE<span>Taste of Love • 6th of October</span></div>
+    <a class="btn-wa" href="https://wa.me/201102269598" target="_blank">اطلب واتساب</a>
+  </header>
+
+  <section class="hero">
+    <div>
+      <div class="hero-badge">⭐ الأكثر طلباً في المجمدات</div>
+      <h1>استربس دجاج <span>مقرمش ونص مقلي</span> جاهز في دقايق!</h1>
+      <p>فراخ فريش متبلة بأحسن خلطة، جاهزة في الفريزر وتطلعلك قرمشة وطعم المطاعم في بيتك.</p>
+      <div class="hero-price">320 جنيه <small style="color:var(--gold)">/ كيلو صافي</small></div>
+      <button class="btn-gold" onclick="addToCart('استربس دجاج (Chicken Strips)', 320)">أضف للأوردر الآن</button>
+    </div>
+    <div class="hero-card">
+      <img src="images/card-strips.jpg" alt="Triple Taste Chicken Strips">
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-title"><h2>منيو المجمدات الكامل</h2><p>Frozen Menu • الأسعار للكيلو (ما عدا الحواوشي بالرغيف)</p></div>
+    <div class="menu-grid" id="menuGrid"></div>
+  </section>
+
+  <div class="cart-bar">
+    <div id="cartInfo" style="color:var(--beige)">السلة فاضية — اختار أصنافك لإرسال الأوردر على واتساب</div>
+    <button class="btn-wa" onclick="sendWhatsApp()">إرسال الأوردر عبر واتساب 📲</button>
+  </div>
+
+  <footer>
+    <p>Triple Taste — @tripletastee</p>
+    <p><a href="https://www.facebook.com/share/1FPfCZV9a7/" target="_blank">Facebook</a> | <a href="https://www.instagram.com/tripletastee?fqnt=MWE5NDVqZ2I5bGlocw==" target="_blank">Instagram</a> | <a href="mailto:thetriocatering@gmail.com">thetriocatering@gmail.com</a></p>
+    <p>01102269598</p>
+  </footer>
+
+  <script>
+    const menuItems = [
+      { ar:"استربس دجاج", en:"Chicken Strips", type:"نص مقلي / Half-Fried", price:320, unit:"كيلو", img:"images/card-strips.jpg" },
+      { ar:"صدور دجاج مدخنة", en:"Smoked Chicken Breasts", type:"مستوي / Fully Cooked", price:330, unit:"كيلو", img:"images/card-smoked.jpg" },
+      { ar:"شيش طاووق", en:"Shish Tawook", type:"متبل / Marinated", price:290, unit:"كيلو", img:"images/card-shish.jpg" },
+      { ar:"برجر دجاج", en:"Chicken Burger", type:"متبل / Marinated", price:280, unit:"كيلو", img:"images/card-chicken-burger.jpg" },
+      { ar:"برجر لحمة", en:"Beef Burger", type:"متبل / Marinated", price:400, unit:"كيلو", img:"images/card-beef-burger.jpg" },
+      { ar:"شاورما دجاج", en:"Chicken Shawarma", type:"متبل / Marinated", price:250, unit:"كيلو", img:"images/card-shawarma.jpg" },
+      { ar:"رغيف حواوشي وسط", en:"Medium Hawawshi", type:"متبل / Marinated", price:75, unit:"رغيف", img:"images/card-hawawshi-m.jpg" },
+      { ar:"رغيف حواوشي صغير", en:"Small Hawawshi", type:"متبل / Marinated", price:40, unit:"رغيف", img:"images/card-hawawshi-s.jpg" }
+    ];
+    const grid = document.getElementById('menuGrid'), cart = {};
+    menuItems.forEach(i => {
+      const c = document.createElement('div'); c.className = 'item-card';
+      c.innerHTML = `<img class="item-img" src="${i.img}" alt="${i.en}"><div class="item-body"><div><strong>${i.ar}</strong><div class="item-en">${i.en}</div><span class="item-type">${i.type}</span></div><div class="item-footer"><span><b>${i.price} ج</b> / ${i.unit}</span><button class="qty-btn" onclick="addToCart('${i.ar}', ${i.price})">+ أضف</button></div></div>`;
+      grid.appendChild(c);
+    });
+    function addToCart(n, p) { if (!cart[n]) cart[n] = { qty:0, price:p }; cart[n].qty++; updateCart(); }
+    function updateCart() {
+      const e = Object.entries(cart);
+      const q = e.reduce((s, [,v]) => s + v.qty, 0);
+      const t = e.reduce((s, [,v]) => s + v.qty * v.price, 0);
+      document.getElementById('cartInfo').innerHTML = `الأوردر: <b>${q}</b> | الإجمالي: <b>${t} جنيه</b>`;
+    }
+    function sendWhatsApp() {
+      const e = Object.entries(cart);
+      if (!e.length) { window.open('https://wa.me/201102269598?text=' + encodeURIComponent('أهلاً Triple Taste، عايز أطلب من منيو المجمدات'), '_blank'); return; }
+      let m = 'أهلاً Triple Taste، ده الأوردر بتاعي:\n', t = 0;
+      e.forEach(([n, v]) => { const s = v.qty * v.price; t += s; m += `- ${n} × ${v.qty} = ${s} ج\n`; });
+      window.open('https://wa.me/201102269598?text=' + encodeURIComponent(m + `\nالإجمالي: ${t} جنيه`), '_blank');
+    }
+  </script>
+</body>
+</html>
